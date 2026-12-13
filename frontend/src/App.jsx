@@ -1749,7 +1749,8 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
   const [overviewData, setOverviewData] = useState(null);
   const totalQrCollections =
     Number(overviewData?.motoQrRevenue || 0) + Number(overviewData?.nonMotoQrRevenue || 0);
-  const totalBalanceIncludingQr = Number(overviewData?.netProfit || 0) + totalQrCollections;
+  const totalIncome = Number(overviewData?.totalRevenue || 0) + totalQrCollections;
+  const totalBalanceIncludingQr = totalIncome - Number(overviewData?.totalExpenses || 0);
 
   // States
   const [updatingId, setUpdatingId] = useState(null);
@@ -2872,7 +2873,7 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
                   </div>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '600', textTransform: 'uppercase' }}>Motorola QR Collections</span>
                   <h4 style={{ fontSize: '1.6rem', fontWeight: '800', margin: '4px 0 2px' }}>₹{parseFloat(overviewData.motoQrRevenue || 0).toFixed(2)}</h4>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>Separate from income · {overviewData.motoQrCount || 0} repair records</p>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>Included in total income · {overviewData.motoQrCount || 0} repair records</p>
                 </div>
 
                 {/* Laptop Card */}
@@ -2891,17 +2892,17 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
                   </div>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '600', textTransform: 'uppercase' }}>Laptop/Other QR Collections</span>
                   <h4 style={{ fontSize: '1.6rem', fontWeight: '800', margin: '4px 0 2px' }}>₹{parseFloat(overviewData.nonMotoQrRevenue || 0).toFixed(2)}</h4>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>Separate from income · {overviewData.nonMotoQrCount || 0} repair records</p>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>Included in total income · {overviewData.nonMotoQrCount || 0} repair records</p>
                 </div>
 
-                {/* Total Revenue Card */}
+                {/* Total Income Card */}
                 <div style={{ background: '#ffffff', border: '1px solid var(--border-color)', borderRadius: '16px', padding: '24px', boxShadow: 'var(--shadow-sm)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
                   <div style={{ width: '40px', height: '40px', background: 'rgba(16, 185, 129, 0.08)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981', marginBottom: '16px' }}>
                     <CheckCircle size={20} />
                   </div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '600', textTransform: 'uppercase' }}>Cash Revenue</span>
-                  <h4 style={{ fontSize: '1.6rem', fontWeight: '800', margin: '4px 0 2px', color: '#10b981' }}>₹{parseFloat(overviewData.totalRevenue).toFixed(2)}</h4>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>Moto + Laptop cash; QR excluded</p>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '600', textTransform: 'uppercase' }}>Grand Total Income (Cash + QR)</span>
+                  <h4 style={{ fontSize: '1.6rem', fontWeight: '800', margin: '4px 0 2px', color: '#10b981' }}>₹{totalIncome.toFixed(2)}</h4>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>Before expenses</p>
                 </div>
 
                 {/* Expenses Card */}
