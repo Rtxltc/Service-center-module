@@ -1750,7 +1750,6 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
   const totalQrCollections =
     Number(overviewData?.motoQrRevenue || 0) + Number(overviewData?.nonMotoQrRevenue || 0);
   const totalIncome = Number(overviewData?.totalRevenue || 0) + totalQrCollections;
-  const totalBalanceIncludingQr = totalIncome - Number(overviewData?.totalExpenses || 0);
 
   // States
   const [updatingId, setUpdatingId] = useState(null);
@@ -2917,9 +2916,9 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
 
               </div>
 
-              {/* QR-inclusive balance, kept separate from the cash-only P&L below */}
+              {/* Grand income before expenses, kept separate from the cash-only P&L below */}
               <div style={{
-                background: totalBalanceIncludingQr >= 0
+                background: totalIncome >= 0
                   ? 'linear-gradient(135deg, #0f766e 0%, #0e7490 100%)'
                   : 'linear-gradient(135deg, #b91c1c 0%, #c2410c 100%)',
                 color: '#ffffff',
@@ -2930,16 +2929,16 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
                 marginBottom: '24px'
               }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1.5px', opacity: 0.9 }}>
-                  TOTAL BALANCE INCLUDING QR
+                  GRAND TOTAL INCOME · EXPENSES EXCLUDED
                 </span>
                 <h2 style={{ fontSize: '3rem', fontWeight: '900', margin: '10px 0 24px', letterSpacing: '-1px' }}>
-                  {totalBalanceIncludingQr < 0 ? '- ' : ''}₹{Math.abs(totalBalanceIncludingQr).toFixed(2)}
+                  ₹{totalIncome.toFixed(2)}
                 </h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', borderTop: '1px solid rgba(255,255,255,0.25)', paddingTop: '20px' }}>
                   <div>
-                    <div style={{ fontSize: '0.75rem', opacity: 0.8, fontWeight: '600' }}>CASH-ONLY NET PROFIT / LOSS</div>
+                    <div style={{ fontSize: '0.75rem', opacity: 0.8, fontWeight: '600' }}>CASH INCOME</div>
                     <div style={{ fontSize: '1.2rem', fontWeight: '800', marginTop: '4px' }}>
-                      {Number(overviewData.netProfit || 0) < 0 ? '- ' : ''}₹{Math.abs(Number(overviewData.netProfit || 0)).toFixed(2)}
+                      ₹{Number(overviewData.totalRevenue || 0).toFixed(2)}
                     </div>
                   </div>
                   <div>
