@@ -1747,6 +1747,9 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
   const [nonMotoRepairs, setNonMotoRepairs] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [overviewData, setOverviewData] = useState(null);
+  const totalQrCollections =
+    Number(overviewData?.motoQrRevenue || 0) + Number(overviewData?.nonMotoQrRevenue || 0);
+  const totalBalanceIncludingQr = Number(overviewData?.netProfit || 0) + totalQrCollections;
 
   // States
   const [updatingId, setUpdatingId] = useState(null);
@@ -2913,6 +2916,40 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
 
               </div>
 
+              {/* QR-inclusive balance, kept separate from the cash-only P&L below */}
+              <div style={{
+                background: totalBalanceIncludingQr >= 0
+                  ? 'linear-gradient(135deg, #0f766e 0%, #0e7490 100%)'
+                  : 'linear-gradient(135deg, #b91c1c 0%, #c2410c 100%)',
+                color: '#ffffff',
+                borderRadius: '20px',
+                padding: '32px',
+                textAlign: 'center',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
+                marginBottom: '24px'
+              }}>
+                <span style={{ fontSize: '0.85rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1.5px', opacity: 0.9 }}>
+                  TOTAL BALANCE INCLUDING QR
+                </span>
+                <h2 style={{ fontSize: '3rem', fontWeight: '900', margin: '10px 0 24px', letterSpacing: '-1px' }}>
+                  {totalBalanceIncludingQr < 0 ? '- ' : ''}₹{Math.abs(totalBalanceIncludingQr).toFixed(2)}
+                </h2>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', borderTop: '1px solid rgba(255,255,255,0.25)', paddingTop: '20px' }}>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', opacity: 0.8, fontWeight: '600' }}>CASH-ONLY NET PROFIT / LOSS</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: '800', marginTop: '4px' }}>
+                      {Number(overviewData.netProfit || 0) < 0 ? '- ' : ''}₹{Math.abs(Number(overviewData.netProfit || 0)).toFixed(2)}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', opacity: 0.8, fontWeight: '600' }}>TOTAL QR COLLECTIONS</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: '800', marginTop: '4px' }}>
+                      ₹{totalQrCollections.toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Profit & Loss Main Panel */}
               <div style={{ 
                 background: overviewData.netProfit >= 0 ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
@@ -2929,7 +2966,7 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
                 <div style={{ position: 'absolute', bottom: '-80px', left: '-80px', width: '250px', height: '250px', borderRadius: '50%', background: 'rgba(255,255,255,0.05)', pointerEvents: 'none' }}></div>
 
                 <span style={{ fontSize: '0.9rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '2px', opacity: 0.9 }}>
-                  NET CENTER BALANCE
+                  CASH-ONLY NET CENTER BALANCE · QR EXCLUDED
                 </span>
                 <h2 style={{ fontSize: '3.5rem', fontWeight: '900', margin: '12px 0 8px', letterSpacing: '-1.5px', textShadow: '0 2px 10px rgba(0,0,0,0.15)' }}>
                   {overviewData.netProfit >= 0 ? '+' : '-'}₹{Math.abs(parseFloat(overviewData.netProfit)).toFixed(2)}
