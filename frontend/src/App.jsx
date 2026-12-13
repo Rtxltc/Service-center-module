@@ -1750,6 +1750,8 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
   const totalQrCollections =
     Number(overviewData?.motoQrRevenue || 0) + Number(overviewData?.nonMotoQrRevenue || 0);
   const totalIncome = Number(overviewData?.totalRevenue || 0) + totalQrCollections;
+  const totalExpenses = Number(overviewData?.totalExpenses || 0);
+  const grandTotalAfterExpenses = totalIncome - totalExpenses;
 
   // States
   const [updatingId, setUpdatingId] = useState(null);
@@ -2916,9 +2918,9 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
 
               </div>
 
-              {/* Grand income before expenses, kept separate from the cash-only P&L below */}
+              {/* Net grand total after expenses, kept separate from the cash-only P&L below */}
               <div style={{
-                background: totalIncome >= 0
+                background: grandTotalAfterExpenses >= 0
                   ? 'linear-gradient(135deg, #0f766e 0%, #0e7490 100%)'
                   : 'linear-gradient(135deg, #b91c1c 0%, #c2410c 100%)',
                 color: '#ffffff',
@@ -2929,10 +2931,10 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
                 marginBottom: '24px'
               }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1.5px', opacity: 0.9 }}>
-                  GRAND TOTAL INCOME · EXPENSES EXCLUDED
+                  GRAND TOTAL AFTER EXPENSES · CASH + QR − EXPENSES
                 </span>
                 <h2 style={{ fontSize: '3rem', fontWeight: '900', margin: '10px 0 24px', letterSpacing: '-1px' }}>
-                  ₹{totalIncome.toFixed(2)}
+                  {grandTotalAfterExpenses < 0 ? '- ' : ''}₹{Math.abs(grandTotalAfterExpenses).toFixed(2)}
                 </h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', borderTop: '1px solid rgba(255,255,255,0.25)', paddingTop: '20px' }}>
                   <div>
@@ -2945,6 +2947,12 @@ function AdminView({ activeSection = 'admin', setActiveSection }) {
                     <div style={{ fontSize: '0.75rem', opacity: 0.8, fontWeight: '600' }}>TOTAL QR COLLECTIONS</div>
                     <div style={{ fontSize: '1.2rem', fontWeight: '800', marginTop: '4px' }}>
                       ₹{totalQrCollections.toFixed(2)}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', opacity: 0.8, fontWeight: '600' }}>EXPENSES DEDUCTED</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: '800', marginTop: '4px' }}>
+                      - ₹{totalExpenses.toFixed(2)}
                     </div>
                   </div>
                 </div>
