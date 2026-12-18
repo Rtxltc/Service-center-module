@@ -92,25 +92,25 @@ const RelianceResqLogo = ({ size = 20, className = "" }) => (
 const DEFAULT_SLIDES = [
   {
     id: 'slide-1',
-    image: 'inside.png',
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570011/ba0e3887-0114-4254-a345-529673c652fb.jpg',
     title: 'Working with Advanced Testing Jigs & ESD Tools',
     desc: 'Our center is equipped with advanced testing jigs and professional ESD protection tools.'
   },
   {
     id: 'slide-2',
-    image: 'microsoldering.png',
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570023/2f426ec3-f834-47b5-83dc-4dfeedfb45db.jpg',
     title: 'Certified Micro-Soldering Repairs',
     desc: 'Specialist repair of complex motherboard chips, BGA chipsets, and charging boards.'
   },
   {
     id: 'slide-3',
-    image: 'genuine-parts.png',
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570011/ba0e3887-0114-4254-a345-529673c652fb.jpg',
     title: 'Genuine Motorola & Laptop Parts',
     desc: 'We stock original displays, high-capacity batteries, keyboards, and components.'
   },
   {
     id: 'slide-4',
-    image: 'reliance-resq.png',
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570011/ba0e3887-0114-4254-a345-529673c652fb.jpg',
     title: 'Reliance resQ Certified Partnership',
     desc: 'Authorized brand service support with nationwide warranty validation.'
   }
