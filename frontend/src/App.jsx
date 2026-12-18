@@ -92,15 +92,15 @@ const RelianceResqLogo = ({ size = 20, className = "" }) => (
 const DEFAULT_SLIDES = [
   {
     id: 'slide-1',
-    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570011/ba0e3887-0114-4254-a345-529673c652fb.jpg',
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570023/2f426ec3-f834-47b5-83dc-4dfeedfb45db.jpg',
     title: 'Working with Advanced Testing Jigs & ESD Tools',
     desc: 'Our center is equipped with advanced testing jigs and professional ESD protection tools.'
   },
   {
     id: 'slide-2',
-    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570023/2f426ec3-f834-47b5-83dc-4dfeedfb45db.jpg',
-    title: 'Certified Micro-Soldering Repairs',
-    desc: 'Specialist repair of complex motherboard chips, BGA chipsets, and charging boards.'
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797571522/copy_of_b6de9b95-0ede-46a6-8ddf-1fee390e0b31.jpg',
+    title: 'Safe & Secure Inventory area',
+    desc: 'We maintain a secure inventory area for storing spare parts and components, ensuring safety and organization.'
   },
   {
     id: 'slide-3',
@@ -110,7 +110,7 @@ const DEFAULT_SLIDES = [
   },
   {
     id: 'slide-4',
-    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570011/ba0e3887-0114-4254-a345-529673c652fb.jpg',
+    image: 'https://res.cloudinary.com/wua20lsp/image/upload/v1797570491/WhatsApp_Image_2026-12-17_at_1.49.13_PM_1.jpg',
     title: 'Reliance resQ Certified Partnership',
     desc: 'Authorized brand service support with nationwide warranty validation.'
   }
